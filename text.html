@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Open text message</title>
+<!--
+  Tap-to-text helper for the pipeline's "text nudge" emails (added 2026-11-10).
+  The nudge email links here as  /text.html?to=+15551234567&body=<message>.
+  This page reads those two values in the browser and opens the phone's
+  texting app with the number and message filled in. Nothing is stored,
+  sent, or logged by this page, and it loads no outside scripts.
+  Email and Slack apps do not reliably make raw sms: links tappable, which is
+  why the nudge points at an ordinary web address instead.
+-->
+<style>
+  :root { --navy:#1f3a5f; --gold:#c9a45f; --bg:#f6f4ef; --ink:#1d2430; --muted:#5b6575; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:22px; color:var(--navy); margin:0 0 4px; }
+  .to { color:var(--muted); margin:0 0 20px; }
+  .msg { background:#fff; border:1px solid #ddd6c8; border-radius:14px; padding:14px 16px;
+    white-space:pre-wrap; margin:0 0 20px; }
+  a.btn, button { display:block; width:100%; text-align:center; text-decoration:none;
+    border:0; border-radius:12px; padding:14px 16px; font-size:17px; font-weight:600; cursor:pointer; }
+  a.btn { background:var(--navy); color:#fff; margin-bottom:10px; }
+  button { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  .note { color:var(--muted); font-size:14px; margin-top:18px; }
+  .err { color:#9b2c2c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Text your recruit</h1>
+  <p class="to" id="to"></p>
+  <div class="msg" id="msg"></div>
+  <a class="btn" id="open" href="#">Open in my texting app</a>
+  <button id="copy" type="button">Copy the message</button>
+  <p class="note">You can change the wording before you hit send. It goes out from your own phone number.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var digits = String(q.get("to") || "").replace(/\D/g, "");
+  if (digits.length === 10) digits = "1" + digits;
+  var body = String(q.get("body") || "");
+  var toEl = document.getElementById("to"), msgEl = document.getElementById("msg");
+  if (!/^1\d{10}$/.test(digits)) {
+    toEl.innerHTML = '<span class="err">This link is missing a valid phone number.</span>';
+    document.getElementById("open").style.display = "none";
+  } else {
+    toEl.textContent = "To (" + digits.slice(1, 4) + ") " + digits.slice(4, 7) + "-" + digits.slice(7);
+  }
+  msgEl.textContent = body;
+  // iPhones use "&body=", everything else uses "?body=".
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var href = "sms:+" + digits + (ios ? "&" : "?") + "body=" + encodeURIComponent(body);
+  document.getElementById("open").href = href;
+  document.getElementById("copy").onclick = function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject())
+      .then(function () { b.textContent = "Copied"; })
+      .catch(function () { b.textContent = "Press and hold the message to copy it"; });
+  };
+  // On a phone, open the texting app straight away; the buttons stay as a fallback.
+  if (/^1\d{10}$/.test(digits) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    location.href = href;
+  }
+})();
+</script>
+</body>
+</html>
