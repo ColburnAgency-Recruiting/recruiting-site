@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Let's talk — Colburn Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#00AEEF; --blue-deep:#005E99; --ink:#12222F; --body:#40525F; --muted:#6B7C8B; --line:#E4EAF0; --dark:#0B1B2B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { border-bottom:1px solid var(--line); }
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+  .mark { font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; letter-spacing:-.01em; }
+  .mark span { display:block; font-family:'Source Sans 3',sans-serif; font-weight:400; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .bar a { font-family:'Poppins',sans-serif; font-weight:600; font-size:15px; color:var(--blue-deep); text-decoration:none; }
+  .hero { background:var(--blue); color:#fff; padding:40px 24px; }
+  .hero h1 { font-family:'Poppins',sans-serif; font-weight:700; font-size:32px; line-height:1.15; letter-spacing:-.015em; margin:0; }
+  .hero p { font-size:18px; line-height:1.5; margin:12px 0 0; }
+  section { padding:28px 24px 0; }
+  p { line-height:1.6; font-size:17px; color:var(--body); }
+  label { display:block; font-family:'Poppins',sans-serif; font-weight:600; font-size:15px; margin:18px 0 6px; }
+  input[type=text], input[type=email], input[type=tel] { width:100%; padding:12px 14px; font-size:17px; border:1px solid #C9D4DE; border-radius:10px; font-family:inherit; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  .choice { display:flex; gap:10px; flex-wrap:wrap; }
+  .choice label { font-family:'Source Sans 3',sans-serif; font-weight:400; font-size:16px; margin:0; padding:10px 14px; border:1px solid #C9D4DE; border-radius:10px; cursor:pointer; }
+  .choice input { margin-right:6px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-size:14px; line-height:1.5; color:var(--muted); }
+  .consent input { margin-top:4px; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  button { margin-top:24px; width:100%; padding:15px; font-family:'Poppins',sans-serif; font-weight:600; font-size:17px; color:#fff; background:var(--blue-deep); border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .err { color:#B42318; font-weight:600; font-size:15px; min-height:20px; margin-top:12px; }
+  .done { display:none; }
+  .cal { margin:18px 0 0; min-width:280px; height:700px; background:#fff; border-radius:10px; overflow:hidden; }
+  @media (max-width:560px){ .cal { height:860px; } .hero h1 { font-size:27px; } .row { flex-direction:column; gap:0; } }
+  .alt a { color:var(--blue-deep); font-weight:600; }
+  footer { margin-top:36px; border-top:1px solid var(--line); padding:22px 24px 34px; font-size:13.5px; line-height:1.6; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="bar">
+    <div class="mark">COLBURN AGENCY<span>Symmetry Financial Group</span></div>
+    <a href="tel:479-238-2557">479-238-2557</a>
+  </div></header>
+
+  <div id="ask">
+    <div class="hero">
+      <h1>Thanks for connecting.</h1>
+      <p>Tell me a little about yourself and I'll be in touch personally. It takes about a minute.</p>
+    </div>
+    <section>
+      <form id="f" novalidate>
+        <div class="row">
+          <div><label for="first">First name</label><input id="first" type="text" autocomplete="given-name" required></div>
+          <div><label for="last">Last name</label><input id="last" type="text" autocomplete="family-name" required></div>
+        </div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+        <label for="phone">Mobile phone</label><input id="phone" type="tel" autocomplete="tel" required>
+
+        <label>Do you hold an active life insurance license?</label>
+        <div class="choice">
+          <label><input type="radio" name="lic" value="licensed">Yes</label>
+          <label><input type="radio" name="lic" value="unlicensed">Not yet</label>
+        </div>
+        <div id="stateswrap" style="display:none">
+          <label for="states">Which states are you licensed in?</label>
+          <input id="states" type="text" placeholder="For example: TX, OK, AR">
+        </div>
+
+        <label>Are you a U.S. citizen?</label>
+        <div class="choice">
+          <label><input type="radio" name="cit" value="yes">Yes</label>
+          <label><input type="radio" name="cit" value="no">No</label>
+        </div>
+
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+        <div class="consent">
+          <input id="sms" type="checkbox">
+          <label for="sms" style="font:inherit;margin:0;color:inherit">It's okay for Mike Colburn at the Colburn Agency to text me at this number about this opportunity. Message and data rates may apply. Reply STOP any time to opt out. This is optional.</label>
+        </div>
+
+        <button id="go" type="submit">Send</button>
+        <div class="err" id="err"></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="done" id="done">
+    <div class="hero">
+      <h1 id="dh">Got it, thank you.</h1>
+      <p id="dp">The next step is a relaxed 15 minute conversation. Pick whatever time works for you below.</p>
+    </div>
+    <section id="bookwrap">
+      <p>If you'd like the bigger picture first, here's an <a href="https://recruiting.colburnfinancial.com/start" style="color:var(--blue-deep);font-weight:600">eight minute overview video</a>.</p>
+      <div class="cal calendly-inline-widget" data-url="https://calendly.com/d/cx2s-823-hs9/interview-with-the-colburn-agency"></div>
+    </section>
+  </div>
+
+  <section class="alt"><p style="font-size:16px;color:var(--muted)">Questions first? Message me on LinkedIn or text me on <a href="tel:479-238-2557">479-238-2557</a>. I read every one myself.</p></section>
+  <footer>Mike Colburn &middot; Colburn Agency &middot; Symmetry Financial Group<br>
+    3608 N. Steele Blvd. Suite 103a, Fayetteville, AR 72703</footer>
+</div>
+<script>
+const SUPA_URL='https://vrtnbucwukxdkiisndnk.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZydG5idWN3dWt4ZGtpaXNuZG5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMjQ5MTcsImV4cCI6MjA5NzkwMDkxN30.hjdRPeWHvTT27sCIZMhfgLuuntPloDoK8Cm2EPRFl2w';
+// Where the visitor came from. Links shared on LinkedIn use ?src=linkedin.
+// Other sources can be added in the lead-intake function later.
+const SRC=(new URLSearchParams(location.search).get('src')||'linkedin').toLowerCase().replace(/[^a-z]/g,'').slice(0,20);
+const $=id=>document.getElementById(id);
+const pick=n=>{const r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';};
+document.querySelectorAll('input[name=lic]').forEach(r=>r.addEventListener('change',()=>{
+  $('stateswrap').style.display=pick('lic')==='licensed'?'block':'none';}));
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d={src:SRC,first:$('first').value.trim(),last:$('last').value.trim(),email:$('email').value.trim(),
+    phone:$('phone').value.trim(),license:pick('lic'),states:$('states').value.trim(),citizen:pick('cit'),
+    sms_ok:$('sms').checked,website:$('website').value};
+  const bad=!d.first?'your first name':!d.last?'your last name':!/^\S+@\S+\.\S+$/.test(d.email)?'a valid email':
+    d.phone.replace(/\D/g,'').length<10?'a phone number':!d.license?'whether you hold a license':!d.citizen?'whether you are a U.S. citizen':'';
+  if(bad){$('err').textContent='Please add '+bad+'.';return;}
+  $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending…';
+  let ok=false;
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch(SUPA_URL+'/functions/v1/lead-intake',{method:'POST',signal:ctl.signal,
+      headers:{'Authorization':'Bearer '+SUPA_KEY,'apikey':SUPA_KEY,'content-type':'application/json'},
+      body:JSON.stringify(d)});
+    clearTimeout(t);ok=r.ok;
+  }catch(_){ok=false;}
+  if(!ok){
+    $('go').disabled=false;$('go').textContent='Send';
+    $('err').innerHTML='That did not go through. Please try again, or text me on <a href="tel:479-238-2557">479-238-2557</a>.';
+    return;
+  }
+  $('ask').style.display='none';$('done').style.display='block';window.scrollTo(0,0);
+  if(d.citizen==='no'){
+    $('dh').textContent='Thank you for reaching out.';
+    $('dp').textContent="I'll read what you sent and reply to you personally.";
+    $('bookwrap').style.display='none';
+  }else{
+    const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s);
+  }
+});
+</script>
+</body>
+</html>
