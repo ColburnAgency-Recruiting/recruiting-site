@@ -38,6 +38,11 @@
   .done { display:none; }
   .cal { margin:18px 0 0; min-width:280px; height:700px; background:#fff; border-radius:10px; overflow:hidden; }
   @media (max-width:560px){ .cal { height:860px; } .hero h1 { font-size:27px; } .row { flex-direction:column; gap:0; } }
+  .vids { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .vid { position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:var(--dark); }
+  .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .cap { font-size:14px; color:var(--muted); margin:8px 0 0; }
+  h2 { font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; margin:0 0 6px; }
   .alt a { color:var(--blue-deep); font-weight:600; }
   footer { margin-top:36px; border-top:1px solid var(--line); padding:22px 24px 34px; font-size:13.5px; line-height:1.6; color:var(--muted); }
 </style>
@@ -103,6 +108,15 @@
     </section>
   </div>
 
+  <section id="more">
+    <h2>Want to see more first?</h2>
+    <p style="margin-top:0">Three short videos on what licensed agents ask me most.</p>
+    <div class="vids">
+      <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/M1I0MN8129E" title="Effective Leads &amp; Marketing" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="cap">Where the leads come from</p></div>
+      <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/Ck5yRVoAwek" title="Game-Changing Technology &amp; Support" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="cap">The technology and support</p></div>
+      <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/i165-nuH3HA" title="True Ownership &amp; Equity" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="cap">What you own</p></div>
+    </div>
+  </section>
   <section class="alt"><p style="font-size:16px;color:var(--muted)">Questions first? Message me on LinkedIn or text me on <a href="tel:479-238-2557">479-238-2557</a>. I read every one myself.</p></section>
   <footer>Mike Colburn &middot; Colburn Agency &middot; Symmetry Financial Group<br>
     3608 N. Steele Blvd. Suite 103a, Fayetteville, AR 72703</footer>
@@ -140,7 +154,7 @@ $('f').addEventListener('submit',async e=>{
     $('err').innerHTML='That did not go through. Please try again, or text me on <a href="tel:479-238-2557">479-238-2557</a>.';
     return;
   }
-  $('ask').style.display='none';$('done').style.display='block';window.scrollTo(0,0);
+  $('ask').style.display='none';$('more').style.display='none';$('done').style.display='block';window.scrollTo(0,0);
   if(d.citizen==='no'){
     $('dh').textContent='Thank you for reaching out.';
     $('dp').textContent="I'll read what you sent and reply to you personally.";
